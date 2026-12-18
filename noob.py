@@ -30,6 +30,7 @@ import tty
 
 from shape_bar_demos import SHAPE, render_shape
 from noob_antigravity import antigravity_snapshot
+from noob_antigravity_usage import capture_antigravity_usage
 from noob_card import save_card, save_models_card
 from noob_reset_card import save_reset_card
 from noob_pricing import refresh_prices
@@ -39,7 +40,7 @@ from noob_usage import CODEX_SOURCES, PERIODS as USAGE_PERIODS, UsageLedger
 # Release version, shown at the bottom-right of the dashboard. Every change
 # bumps the middle number unless the request says otherwise:
 # 0.1.0 -> 0.2.0 -> 0.3.0 ...
-VERSION = "0.8.0"
+VERSION = "0.9.0"
 
 
 API_BASE = "https://api.openai.com/v1"
@@ -2660,6 +2661,8 @@ def main(argv=None):
     parser.add_argument("--once", action="store_true", help="show one snapshot without auto-refresh")
     parser.add_argument("--antigravity-json", action="store_true",
                         help="print Antigravity subscription quota and AI credits as JSON")
+    parser.add_argument("--capture-antigravity", action="store_true",
+                        help="record local Antigravity CLI and desktop token costs, then exit")
     parser.add_argument("--no-update", action="store_true",
                         help="skip the update check at start-up (also NOOB_NO_UPDATE=1)")
     parser.add_argument("--update", action="store_true",
@@ -2679,6 +2682,10 @@ def main(argv=None):
     parser.add_argument("--capture-usage", action="store_true",
                         help="record new local usage, then exit")
     args = parser.parse_args(argv)
+    if args.capture_antigravity:
+        added, unreadable = capture_antigravity_usage(UsageLedger())
+        print(json.dumps({"added": added, "unreadable": unreadable}))
+        return 0
     if args.antigravity_json:
         snapshot = antigravity_snapshot()
         print(json.dumps(snapshot, ensure_ascii=False))

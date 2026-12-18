@@ -53,6 +53,13 @@ quotas and AI credit balance for a local dashboard. It requires `agy` 1.5.22+
 and an Antigravity subscription login. Run it once per refresh interval.
 An unavailable credit balance is `null`.
 
+`noob --capture-antigravity` records completed local model calls from the
+Antigravity CLI and desktop app in the usage ledger. It reads token and model
+metadata from the local conversation databases. The estimates use Google Cloud
+global Standard rates by model and token category. Claude cache writes use the
+published 5-minute rate. Tokens without a published rate appear as unpriced.
+The amounts represent API-equivalent usage, independent of subscription billing.
+
 Keys:
 
 | Key | Action |

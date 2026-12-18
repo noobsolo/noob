@@ -202,6 +202,20 @@ class UsageLedger:
             self._append_events(events)
             self._write_state(state)
 
+    def append_unique_events(self, incoming):
+        if not incoming:
+            return 0
+        with self._lock():
+            keys = {(event["platform"], event.get("id")) for event in self.read_events()}
+            pending = []
+            for event in incoming:
+                key = event["platform"], event["id"]
+                if key not in keys:
+                    keys.add(key)
+                    pending.append(event)
+            self._append_events(pending)
+            return len(pending)
+
     # -- reporting -------------------------------------------------------
 
     def aggregate(self, now=None, source=None):
