@@ -48,6 +48,11 @@ noob          # dashboard, refreshes every 60s
 noob --once   # print one snapshot and exit
 ```
 
+`noob --antigravity-json` exports the signed-in Antigravity CLI's model-group
+quotas and AI credit balance for a local dashboard. It requires `agy` 1.5.22+
+and an Antigravity subscription login. Run it once per refresh interval.
+An unavailable credit balance is `null`.
+
 Keys:
 
 | Key | Action |

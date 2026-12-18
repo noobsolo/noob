@@ -29,6 +29,7 @@ import termios
 import tty
 
 from shape_bar_demos import SHAPE, render_shape
+from noob_antigravity import antigravity_snapshot
 from noob_card import save_card, save_models_card
 from noob_reset_card import save_reset_card
 from noob_pricing import refresh_prices
@@ -38,7 +39,7 @@ from noob_usage import CODEX_SOURCES, PERIODS as USAGE_PERIODS, UsageLedger
 # Release version, shown at the bottom-right of the dashboard. Every change
 # bumps the middle number unless the request says otherwise:
 # 0.1.0 -> 0.2.0 -> 0.3.0 ...
-VERSION = "0.7.0"
+VERSION = "0.8.0"
 
 
 API_BASE = "https://api.openai.com/v1"
@@ -2657,6 +2658,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(prog="noob", description="Show subscription quotas, API balances, and the API-price equivalent of local token usage")
     parser.add_argument("--no-color", action="store_true", help="disable ANSI colors")
     parser.add_argument("--once", action="store_true", help="show one snapshot without auto-refresh")
+    parser.add_argument("--antigravity-json", action="store_true",
+                        help="print Antigravity subscription quota and AI credits as JSON")
     parser.add_argument("--no-update", action="store_true",
                         help="skip the update check at start-up (also NOOB_NO_UPDATE=1)")
     parser.add_argument("--update", action="store_true",
@@ -2676,6 +2679,10 @@ def main(argv=None):
     parser.add_argument("--capture-usage", action="store_true",
                         help="record new local usage, then exit")
     args = parser.parse_args(argv)
+    if args.antigravity_json:
+        snapshot = antigravity_snapshot()
+        print(json.dumps(snapshot, ensure_ascii=False))
+        return 0 if snapshot["groups"] or snapshot["credits"] is not None else 1
     if args.update:
         result = check_for_update()
         print(update_result_message(result))
