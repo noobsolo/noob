@@ -206,7 +206,8 @@ class UsageLedger:
         if not incoming:
             return 0
         with self._lock():
-            keys = {(event["platform"], event.get("id")) for event in self.read_events()}
+            keys = {(event.get("platform"), event["id"]) for event in self.read_events()
+                    if isinstance(event.get("id"), str)}
             pending = []
             for event in incoming:
                 key = event["platform"], event["id"]
